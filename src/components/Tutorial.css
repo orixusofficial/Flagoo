@@ -1,0 +1,147 @@
+.tutorial {
+  width: min(calc(100% - 28px), 490px);
+  max-height: calc(100% - 28px);
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid #e1d4ff;
+  border-radius: 18px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 16px 54px #1e123a3d;
+}
+
+.tutorial::backdrop { background: #21163e99; }
+.tutorial h2 { font: 800 clamp(22px, 5vw, 28px)/1.1 var(--display); }
+
+.tutorial-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 2vw, 10px);
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tutorial-steps li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 4px 8px;
+  border: 1px solid #e9e2f8;
+  border-radius: 11px;
+  background: #faf7ff;
+}
+
+.tutorial-steps strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(11px, 3vw, 13px);
+  white-space: nowrap;
+}
+.tutorial-steps strong span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--purple-dark);
+  background: var(--lavender);
+}
+
+.tutorial-visual {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(51px, 14vw, 82px);
+}
+
+.tutorial-flag {
+  position: relative;
+  width: min(95%, 105px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: radial-gradient(circle, #bda0f560 1px, transparent 1.3px) center / 9px 9px, #3d2a69;
+}
+
+.tutorial-hand,
+.tutorial-tap-ring { position: absolute; top: 50%; left: 50%; }
+.tutorial-hand {
+  color: #fff;
+  filter: drop-shadow(0 1px 1px #21163e);
+  transform: translate(-32%, -42%) rotate(-18deg);
+  animation: tutorial-tap 2.7s ease-in-out infinite;
+}
+.tutorial-tap-ring {
+  width: 23px;
+  height: 23px;
+  border: 1px solid #f5e6ff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: tutorial-ripple 2.7s ease-out infinite;
+}
+.tutorial-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: circle(28% at 50% 50%);
+  animation: tutorial-reveal 2.7s ease-in-out infinite;
+}
+
+.tutorial-guess { display: grid; width: 96%; max-width: 112px; gap: 4px; }
+.tutorial-guess > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  border: 1px solid #b5b6ef;
+  border-radius: 5px;
+  background: #fff;
+  color: #48366d;
+  font-size: 11px;
+}
+.tutorial-guess .tutorial-option {
+  justify-content: space-between;
+  border-color: #c1b0ed;
+  background: #eee6ff;
+  font-weight: 740;
+  animation: tutorial-select 2.7s ease-in-out infinite;
+}
+.tutorial-caret {
+  width: 1px;
+  height: 10px;
+  margin-left: -3px;
+  background: var(--purple);
+}
+.tutorial-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tutorial-actions button { min-height: 42px; }
+
+@keyframes tutorial-tap {
+  0%, 100% { transform: translate(4%, -12%) rotate(-22deg); }
+  24%, 40% { transform: translate(-32%, -42%) rotate(-18deg) scale(.91); }
+  60% { transform: translate(-22%, -32%) rotate(-18deg); }
+}
+@keyframes tutorial-ripple {
+  0%, 23%, 65%, 100% { opacity: 0; }
+  28% { opacity: 1; transform: translate(-50%, -50%) scale(.55); }
+  58% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+}
+@keyframes tutorial-reveal {
+  0%, 17% { clip-path: circle(0 at 50% 50%); }
+  52%, 88% { clip-path: circle(28% at 50% 50%); }
+  100% { clip-path: circle(0 at 50% 50%); }
+}
+@keyframes tutorial-select {
+  0%, 48%, 100% { opacity: .65; }
+  63%, 88% { opacity: 1; box-shadow: 0 0 0 1px #916ce2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-hand, .tutorial-tap-ring, .tutorial-peek img, .tutorial-guess .tutorial-option { animation: none; }
+}
